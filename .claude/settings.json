@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "agent": "coordinator",
+  "permissions": {
+    "deny": [
+      "Read(**/node_modules/**)",
+      "Read(**/.svelte-kit/**)",
+      "Read(**/.direnv/**)",
+      "Read(**/bun.lock)",
+      "Read(/home/johannes/FinanzQuest/frontend/.next/**)",
+      "Read(/home/johannes/FinanzQuest/frontend/node_modules/**)",
+      "Read(/home/johannes/FinanzQuest/frontend/.agents/**)",
+      "Read(/home/johannes/FinanzQuest/frontend/**/*.lock)",
+      "Edit(/home/johannes/FinanzQuest/**)",
+      "Write(/home/johannes/FinanzQuest/**)"
+    ]
+  }
+}

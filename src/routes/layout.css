@@ -1,1 +1,62 @@
 @import 'tailwindcss';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/700.css';
+@import '@fontsource/newsreader/500.css';
+
+@theme {
+	--font-sans: 'Inter', system-ui, sans-serif;
+	--font-serif: 'Newsreader', serif;
+	--font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+	--bg: #0a0a0a;
+	--bg-band: #0d0d0d;
+	--card: #121212;
+	--border: #262626;
+	--divider: #1d1d1d;
+	--text: #ededed;
+	--muted: #b5b5b5;
+	--secondary: #8a8a8a;
+	--accent: #40d978;
+	--accent-hover: #5fe39a;
+	--on-accent: #06200f;
+	--negative: #f0508c;
+	--cta-bg: #0e1a13;
+	--cta-border: #1f3a2a;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+}
+
+@layer base {
+	a {
+		color: var(--accent);
+	}
+	a:hover {
+		color: var(--accent-hover);
+	}
+}
+
+.container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding-left: 32px;
+	padding-right: 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
