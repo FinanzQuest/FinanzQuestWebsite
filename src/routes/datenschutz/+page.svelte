@@ -28,14 +28,14 @@
 		<p>
 			Die Website wird auf einem Server der Hetzner Online GmbH, Industriestr. 25, 91710
 			Gunzenhausen, Deutschland, betrieben. Mit Hetzner besteht ein Vertrag zur
-			Auftragsverarbeitung nach Art. 28 DSGVO. [TODO: AVV mit Hetzner abschließen bzw. bestätigen]
+			Auftragsverarbeitung nach Art. 28 DSGVO.
 		</p>
 		<p>
 			Beim Aufruf der Website wird Ihre IP-Adresse technisch zwingend verarbeitet, um die Seite
-			ausliefern zu können. [TODO: Logging auf dem Server prüfen und eine der beiden Varianten
-			behalten:] Zugriffe werden nicht protokolliert. / Der Server speichert in Logdateien
-			IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser-Kennung und Referrer; diese werden
-			nach [TODO: Speicherdauer] Tagen gelöscht.
+			ausliefern zu können. Erfolgreiche Seitenaufrufe werden nicht protokolliert. Tritt bei einer
+			Anfrage ein Serverfehler auf, speichert der Webserver zur Fehleranalyse IP-Adresse, Datum
+			und Uhrzeit, aufgerufene Adresse und übermittelte Browser-Angaben in einem Fehlerprotokoll.
+			Diese Einträge werden nach spätestens 14 Tagen automatisch gelöscht.
 		</p>
 		<p>
 			Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der
@@ -77,7 +77,7 @@
 			Ansbach.
 		</p>
 
-		<p class="mt-10 text-sm">Stand: [TODO: Datum der Veröffentlichung]</p>
+		<p class="mt-10 text-sm">Stand: 28. November 2026</p>
 	</div>
 </main>
 
