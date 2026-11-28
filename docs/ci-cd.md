@@ -160,7 +160,9 @@ Secrets (Settings → Secrets and variables → Actions):
 | `DEPLOY_KNOWN_HOSTS` | `ssh-keyscan -t ed25519 <host>`, checked against the server's `/etc/ssh/ssh_host_ed25519_key.pub` |
 
 Variables (optional): `PRODUCTION_URL` (default `https://finanzquest.app`),
-`DEPLOY_USER` (default `finanzquest-website`), `DEPLOY_PORT` (default `22`).
+`DEPLOY_USER` (default `finanzquest-website`), `DEPLOY_PORT` (default `22`),
+`TRY_URL` (target of the "Ausprobieren" buttons, baked in at build time,
+default `https://app.finanzquest.app/try`).
 
 Environment `production` (Settings → Environments): *Deployment branches →
 Selected branches → `master`*, so only `master` can use the deploy secrets.

@@ -47,6 +47,8 @@ jobs:
 
       - name: vite build (adapter-static, everything prerendered)
         run: bun run build
+        env:
+          TRY_URL: ${{ vars.TRY_URL || 'https://app.finanzquest.app/try' }}
 
       - name: Sanity check of the output
         run: |
