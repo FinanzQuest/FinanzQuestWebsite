@@ -1,11 +1,6 @@
-<script lang="ts">
-	import Logo from './Logo.svelte';
-</script>
-
 <header class="container flex flex-wrap items-center justify-between gap-4 py-6">
-	<a href="#top" class="flex items-center gap-2.5 text-(--text) no-underline hover:text-(--text)">
-		<Logo size={30} />
-		<span class="font-serif text-[26px] tracking-[-0.5px]">finanzquest</span>
+	<a href="#top" class="flex items-center no-underline">
+		<img src="/logo_full.svg" alt="FinanzQuest" height="30" width="177" class="h-[30px] w-auto" />
 	</a>
 	<nav class="flex flex-wrap items-center gap-7 text-[15px]" aria-label="Hauptnavigation">
 		<a href="#zahlen" class="text-(--muted) no-underline hover:text-(--text)">Ergebnisse</a>
