@@ -1,0 +1,130 @@
+# CI/CD for the FinanzQuest website. Docs: docs/ci-cd.md
+#
+#   pull_request     -> check + build (artifact only)
+#   push to master   -> check + build -> deploy to finanzquest.app
+#   manual dispatch  -> same as a push to master (redeploys the current master)
+#
+# Deploy target: a NixOS server using this repo's module (nix/module.nix).
+# Rollback: re-run the "deploy" job of an older master run (while its build
+# artifact exists), or on the server: finanzquest-website-ctl rollback
+name: CI/CD
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # never cancel a master run midway (it may be deploying)
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Check & build (svelte-check, vite build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
+      - run: bun install --frozen-lockfile
+
+      - name: svelte-check
+        run: bun run check
+
+      - name: vite build (adapter-static, everything prerendered)
+        run: bun run build
+
+      - name: Sanity check of the output
+        run: |
+          test -f build/index.html || { echo "::error::build/index.html missing"; exit 1; }
+          # the site must not load anything from third parties
+          if grep -rEl 'https?://(fonts\.googleapis|fonts\.gstatic|www\.googletagmanager|www\.google-analytics)' build; then
+            echo "::error::external requests found in the build output"; exit 1
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: build/
+          if-no-files-found: error
+          retention-days: 30
+
+  deploy:
+    name: Deploy to production
+    needs: build
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && github.repository == 'FinanzQuest/FinanzQuestWebsite'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.PRODUCTION_URL || 'https://finanzquest.app' }}
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: site
+
+      - name: Configure SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER || 'finanzquest-website' }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+        run: |
+          for v in DEPLOY_HOST DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            [ -n "${!v}" ] || { echo "::error::secret $v is not set (see docs/ci-cd.md)"; exit 1; }
+          done
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host prod
+            HostName $DEPLOY_HOST
+            User $DEPLOY_USER
+            Port $DEPLOY_PORT
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            ServerAliveInterval 30
+          EOF
+
+      - name: Deploy
+        env:
+          SHA: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          # The key is restricted to the server's finanzquest-website-ctl
+          # (NixOS module): it only accepts "deploy <sha> <actor>" and reads
+          # stdin = a tar.gz of the build output, which it validates, unpacks
+          # into releases/<sha> and switches to atomically.
+          # shellcheck disable=SC2029 # expands here on purpose
+          tar -C site -czf - . | ssh prod "deploy $SHA $ACTOR"
+
+      - name: Smoke test
+        env:
+          URL: ${{ vars.PRODUCTION_URL || 'https://finanzquest.app' }}
+        run: |
+          for _ in $(seq 10); do
+            if curl -fsS -o /dev/null "$URL/"; then echo "$URL is up"; exit 0; fi
+            sleep 3
+          done
+          echo "::error::$URL did not answer with 2xx (rollback: finanzquest-website-ctl rollback)"
+          exit 1
