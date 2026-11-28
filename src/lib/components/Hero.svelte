@@ -15,7 +15,7 @@
 		</p>
 		<div class="flex flex-wrap items-center gap-3.5">
 			<a
-				href="https://finanzquest.app/try"
+				href={__TRY_URL__}
 				class="inline-flex items-center gap-2.5 rounded-xl bg-(--accent) px-[30px] py-[18px] text-lg font-bold text-(--on-accent) no-underline hover:bg-(--accent-hover) hover:text-(--on-accent)"
 			>
 				Jetzt ausprobieren

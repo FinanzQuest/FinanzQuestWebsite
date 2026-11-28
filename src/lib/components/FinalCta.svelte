@@ -4,7 +4,7 @@
 			Probier es aus: Nach fünf Minuten weißt du, ob FinanzQuest in deine Klasse passt.
 		</h2>
 		<a
-			href="https://finanzquest.app/try"
+			href={__TRY_URL__}
 			class="rounded-xl bg-(--accent) px-8 py-[18px] text-lg font-bold text-(--on-accent) no-underline hover:bg-(--accent-hover) hover:text-(--on-accent)"
 			>FinanzQuest öffnen</a
 		>

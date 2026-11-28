@@ -1,9 +1,13 @@
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+	define: {
+		// CTA target, baked in at build time. CI sets it from the TRY_URL repo variable.
+		__TRY_URL__: JSON.stringify(loadEnv(mode, '.', 'TRY_').TRY_URL || 'https://app.finanzquest.app/try')
+	},
 	plugins: [
 		tailwindcss(),
 		sveltekit({
@@ -15,4 +19,4 @@ export default defineConfig({
 			adapter: adapter({ fallback: undefined })
 		})
 	]
-});
+}));

@@ -7,7 +7,7 @@
 		<a href="#app" class="text-(--muted) no-underline hover:text-(--text)">Die App</a>
 		<a href="#unterricht" class="text-(--muted) no-underline hover:text-(--text)">Für Lehrkräfte</a>
 		<a
-			href="https://finanzquest.app/try"
+			href={__TRY_URL__}
 			class="rounded-full bg-(--text) max-[820px]:hidden px-[18px] py-2.5 font-semibold text-(--bg) no-underline hover:bg-white hover:text-(--bg)"
 			>Ausprobieren</a
 		>
