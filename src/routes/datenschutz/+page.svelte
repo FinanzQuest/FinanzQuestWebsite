@@ -57,7 +57,8 @@
 		<h2>6. Die Web-App FinanzQuest</h2>
 		<p>
 			Links auf dieser Seite führen zur Web-App FinanzQuest. Für die App gilt eine eigene
-			Datenschutzerklärung, die dort abrufbar ist. [TODO: Link zur Datenschutzerklärung der App]
+			Datenschutzerklärung, abrufbar unter
+			<a href="https://app.finanzquest.app/datenschutz">app.finanzquest.app/datenschutz</a>.
 		</p>
 
 		<h2>7. Ihre Rechte</h2>
