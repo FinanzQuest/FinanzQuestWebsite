@@ -19,6 +19,8 @@ app, which is React/Next.js at https://finanzquest.app.
 ## Commands
 - Dev: `bun run dev` · Build: `bun run build` · Type check: `bun run check`
 - No tests. Verify with `bun run check` and `bun run build`.
+- Deploy: push to `master` → GitHub Actions → NixOS module (`nix/`), see
+  `docs/ci-cd.md`. Module VM test: `nix build .#checks.x86_64-linux.module`.
 
 ## Reference material (read-only, never edit)
 - Design draft: `finanzquest-design-a.html` (repo root). Binding for layout,
