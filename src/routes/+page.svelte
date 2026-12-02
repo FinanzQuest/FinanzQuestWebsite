@@ -8,6 +8,7 @@
 	import Trust from '$lib/components/Trust.svelte';
 	import FinalCta from '$lib/components/FinalCta.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import NoiseBackground from '$lib/components/NoiseBackground.svelte';
 
 	const description =
 		'FinanzQuest ist eine Web-App für den Wirtschaftsunterricht. Schüler:innen lernen Zinseszins, ETFs und Diversifikation und legen dann mit Spielgeld zu echten Kursen an.';
@@ -24,15 +25,22 @@
 	<!-- [TODO: OG image, add <meta property="og:image"> once an image exists] -->
 </svelte:head>
 
-<div class="relative min-h-screen overflow-x-clip bg-(--bg) font-sans text-(--text)">
+<div class="relative min-h-screen overflow-x-clip font-sans text-(--text)">
 	<Header />
 	<main>
 		<Hero />
-		<Stats />
-		<Problem />
-		<AppSection />
-		<Classroom />
-		<Trust />
+		<!-- solid from here on: the background only shows behind the hero and through the CTA box -->
+		<div class="bg-(--bg)">
+			<Stats />
+			<!-- light from above, behind the problem cards and down through the showcases -->
+			<div class="relative isolate">
+				<NoiseBackground vertical dim class="absolute inset-0 -z-10" />
+				<Problem />
+				<AppSection />
+			</div>
+			<Classroom />
+			<Trust />
+		</div>
 		<FinalCta />
 	</main>
 	<Footer />

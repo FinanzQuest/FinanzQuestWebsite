@@ -4,7 +4,7 @@
 
 <section id="top" class="container grid grid-cols-[minmax(0,4.5fr)_minmax(0,7.5fr)] items-center gap-16 pt-[72px] pb-14 max-[820px]:grid-cols-1 max-[820px]:gap-4 max-[820px]:pt-8">
 	<div class="flex flex-col gap-7">
-		<a href="https://www.jugend-forscht.de/index.php?id=262&amp;tx_smsjufoprojects_smsjufprojectdb%5Bproject%5D=7780&amp;tx_smsjufoprojects_smsjufprojectdb%5Baction%5D=show&amp;tx_smsjufoprojects_smsjufprojectdb%5Bcontroller%5D=Project&amp;cHash=452e22169d89b5f66b70b48fa36451e2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center self-start rounded-full border border-(--accent) px-4 py-2 text-sm font-medium text-white no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)">
+		<a href="https://www.jugend-forscht.de/index.php?id=262&amp;tx_smsjufoprojects_smsjufprojectdb%5Bproject%5D=7780&amp;tx_smsjufoprojects_smsjufprojectdb%5Baction%5D=show&amp;tx_smsjufoprojects_smsjufprojectdb%5Bcontroller%5D=Project&amp;cHash=452e22169d89b5f66b70b48fa36451e2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center self-start rounded-full border border-(--accent) bg-(--accent)/15 px-4 py-2 text-sm font-medium text-white no-underline hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)">
 			Bundeswettbewerb Jugend forscht 2026
 		</a>
 		<h1 class="m-0 font-serif text-[72px] leading-none font-medium tracking-[-1.5px] max-[820px]:text-[44px]">

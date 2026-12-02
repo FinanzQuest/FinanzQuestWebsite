@@ -5,8 +5,10 @@
 		label,
 		height = 520,
 		mirror = false,
+		/** dark ambient shadow around the plane, for stages that sit on the glowing page background */
+		ambient = false,
 		children
-	}: { label: string; height?: number; mirror?: boolean; children: Snippet } = $props();
+	}: { label: string; height?: number; mirror?: boolean; ambient?: boolean; children: Snippet } = $props();
 
 	// Hover lift fades out with the distance (in screen px) between cursor and layer center.
 	const FALLOFF = 170;
@@ -181,7 +183,7 @@
 	onpointerleave={onLeave}
 >
 	<div bind:this={plane} class="plane" class:mirror>
-		<div class="layer l0" aria-hidden="true">
+		<div class="layer l0" class:ambient aria-hidden="true">
 			<i class="sheen"></i><i class="glare"></i><i class="rim"></i>
 		</div>
 		{@render children()}
@@ -218,13 +220,22 @@
 		transform-style: preserve-3d;
 		transform: translateZ(var(--z, 0px));
 		transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+		/* dark halo so small gray labels stay legible over the glow */
+		text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
 	}
 	.l0 {
 		inset: 0;
 		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1.2' height='1.2' fill='white' fill-opacity='0.055'/%3E%3C/svg%3E") 0 0 / 4px 4px #0c0c0c;
 		border: 1px solid #262626;
 		border-radius: 16px;
-		box-shadow: 0 60px 120px rgba(0, 0, 0, 0.7);
+		/* kept light: large dark shadows band visibly on the near-black page */
+		box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+	}
+	/* on the glow: drop shadow + ambient shadow keep text that overhangs the edge readable */
+	.l0.ambient {
+		box-shadow:
+			0 60px 120px rgba(0, 0, 0, 0.7),
+			0 0 80px 24px rgba(0, 0, 0, 0.6);
 	}
 
 	/* ── material ── */

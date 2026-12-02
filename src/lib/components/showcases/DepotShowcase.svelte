@@ -142,7 +142,7 @@
 	</svg>
 {/snippet}
 
-<LayerStage label="Depot-Ansicht der FinanzQuest-App" height={560}>
+<LayerStage label="Depot-Ansicht der FinanzQuest-App" height={560} ambient>
 	<Layer z={10} style="left:10px;top:10px;width:128px;height:420px">
 		<div class="box sidebar">
 			<div class="brand"><Logo size={22} /><span class="wordmark">finanzquest</span></div>
@@ -492,5 +492,11 @@
 		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 		padding-bottom: 4px;
 		margin-bottom: 4px;
+	}
+	/* slight glow on the depot total only; keeps the stage's dark halo underneath */
+	.total {
+		text-shadow:
+			0 1px 6px rgba(0, 0, 0, 0.9),
+			0 0 12px rgba(255, 255, 255, 0.15);
 	}
 </style>
