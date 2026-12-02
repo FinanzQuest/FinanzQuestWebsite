@@ -26,6 +26,8 @@
 </svelte:head>
 
 <div class="relative min-h-screen overflow-x-clip font-sans text-(--text)">
+	<!-- subtle dark fade at the top so the nav stays readable over the glow -->
+	<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-linear-to-b from-(--bg)/75 via-(--bg)/35 to-transparent"></div>
 	<Header />
 	<main>
 		<Hero />
