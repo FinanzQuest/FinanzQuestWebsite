@@ -6,10 +6,13 @@
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/jetbrains-mono/700.css';
 @import '@fontsource/newsreader/500.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
 
 @theme {
 	--font-sans: 'Inter', system-ui, sans-serif;
 	--font-serif: 'Newsreader', serif;
+	--font-display: 'Space Grotesk', system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono', monospace;
 }
 
@@ -23,6 +26,7 @@
 	--muted: #b5b5b5;
 	--secondary: #8a8a8a;
 	--accent: #40d978;
+	--glow: oklch(0.696 0.17 162.48);
 	--accent-hover: #5fe39a;
 	--on-accent: #06200f;
 	--negative: #f0508c;

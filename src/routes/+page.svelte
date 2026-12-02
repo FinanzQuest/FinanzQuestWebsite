@@ -8,6 +8,7 @@
 	import Trust from '$lib/components/Trust.svelte';
 	import FinalCta from '$lib/components/FinalCta.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import NoiseBackground from '$lib/components/NoiseBackground.svelte';
 
 	const description =
 		'FinanzQuest ist eine Web-App für den Wirtschaftsunterricht. Schüler:innen lernen Zinseszins, ETFs und Diversifikation und legen dann mit Spielgeld zu echten Kursen an.';
@@ -21,18 +22,32 @@
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:locale" content="de_DE" />
-	<!-- [TODO: OG image, add <meta property="og:image"> once an image exists] -->
+	<meta property="og:url" content="https://finanzquest.app/" />
+	<meta property="og:image" content="https://finanzquest.app/og.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="FinanzQuest-Logo auf grünem Lichtverlauf" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
-<div class="relative min-h-screen overflow-x-clip bg-(--bg) font-sans text-(--text)">
+<div class="relative min-h-screen overflow-x-clip font-sans text-(--text)">
+	<!-- subtle dark fade at the top so the nav stays readable over the glow -->
+	<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-linear-to-b from-(--bg)/75 via-(--bg)/35 to-transparent"></div>
 	<Header />
 	<main>
 		<Hero />
-		<Stats />
-		<Problem />
-		<AppSection />
-		<Classroom />
-		<Trust />
+		<!-- solid from here on: the background only shows behind the hero and through the CTA box -->
+		<div class="bg-(--bg)">
+			<Stats />
+			<!-- light from above, behind the problem cards and down through the showcases -->
+			<div class="relative isolate">
+				<NoiseBackground vertical dim class="absolute inset-0 -z-10" />
+				<Problem />
+				<AppSection />
+			</div>
+			<Classroom />
+			<Trust />
+		</div>
 		<FinalCta />
 	</main>
 	<Footer />
