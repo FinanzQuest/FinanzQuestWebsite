@@ -24,6 +24,8 @@
 	type Item = {
 		el: HTMLElement;
 		z: number;
+		/** how far hover raises the layer, as a multiple of its resting z */
+		liftScale: number;
 		cx: number;
 		cy: number;
 		rect: DOMRect;
@@ -57,6 +59,7 @@
 			return {
 				el,
 				z: parseFloat(el.style.getPropertyValue('--z')) || 0,
+				liftScale: parseFloat(el.dataset.lift ?? '') || 1,
 				cx: rect.left + rect.width / 2,
 				cy: rect.top + rect.height / 2,
 				rect,
@@ -73,7 +76,7 @@
 		if (q === it.lift) return;
 		it.lift = q;
 		// transform/opacity only: animated by the compositor, nothing inherits from them
-		it.el.style.transform = `translateZ(${(it.z * (1 + q)).toFixed(1)}px)`;
+		it.el.style.transform = `translateZ(${(it.z * (1 + q * it.liftScale)).toFixed(1)}px)`;
 		if (it.glare) it.glare.style.opacity = String((0.35 + 0.65 * q).toFixed(3));
 		if (it.rim) it.rim.style.opacity = String(0.2 + 0.8 * q);
 		if (it.drop)
@@ -136,7 +139,11 @@
 			const radius = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, el.offsetWidth / 2, el.offsetHeight / 2);
 			el.style.setProperty('--r', `${radius}px`);
 			el.classList.add('solid');
-			for (const cls of ['drop', 'face top', 'face bottom', 'face left', 'face right', 'sheen', 'glare', 'rim']) {
+			// layers with a raised lift carry their shadow themselves: a separate .drop
+			// one pixel behind drifts out of line at large heights and leaves artifacts
+			const ownShadow = (parseFloat(el.dataset.lift ?? '') || 1) !== 1;
+			if (ownShadow) el.classList.add('own-shadow');
+			for (const cls of [...(ownShadow ? ['back'] : ['drop']), 'face top', 'face bottom', 'face left', 'face right', 'sheen', 'glare', 'rim']) {
 				const part = document.createElement('i');
 				part.className = cls;
 				el.appendChild(part);
@@ -251,6 +258,17 @@
 		transform: translateZ(-1px);
 		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
 		transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.plane :global(.layer.own-shadow) {
+		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+	}
+	/* back plate at the depth of the edge faces: closes the rounded corners, where the
+	   straight faces stop (normally the .drop behind the layer covers them) */
+	.plane :global(.back) {
+		inset: 0;
+		border-radius: inherit;
+		transform: translateZ(-5px);
+		background: #101010;
 	}
 	/* edge faces: 5px of thickness behind the front surface; back-facing ones are culled */
 	.plane :global(.face) {
