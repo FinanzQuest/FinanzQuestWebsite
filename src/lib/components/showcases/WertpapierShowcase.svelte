@@ -12,6 +12,8 @@
 
 	// Rows form one list: flush against each other, row pitch = row height.
 	const ROW_H = 45;
+	// narrower than the 580px header: lifted rows grow towards the viewer and must stay inside the 620px plane
+	const ROW_W = 520;
 	const LIST_TOP = 146;
 
 	// Static mock data from the design draft (sparkline points in an 80x32 box).
@@ -73,7 +75,7 @@
 		{@const last = i === rows.length - 1}
 		{@const sp = spark(r.pts)}
 		{@const c = sp.up ? WIN : LOSS}
-		<Layer z={r.z} class="row {first ? 'first' : ''} {last ? 'last' : ''}" style="left:20px;top:{r.top}px;width:580px;height:{ROW_H}px">
+		<Layer z={r.z} lift={2} class="row {first ? 'first' : ''} {last ? 'last' : ''}" style="left:20px;top:{r.top}px;width:{ROW_W}px;height:{ROW_H}px">
 			<span class="badge" style="background:{r.bg};color:{r.fg}">{r.badge}</span>
 			<span class="id">
 				<span class="nameline"><span class="name">{r.name}</span><span class="tag">Aktie</span></span>
@@ -253,7 +255,7 @@
 	/* Sparkline: h-8 w-24, enlarged 25% */
 	.spark {
 		flex: none;
-		width: 78px;
+		width: 64px;
 		height: 26px;
 	}
 	/* text-right tabular-nums font-semibold, w-24 */
@@ -270,8 +272,9 @@
 		flex-direction: column;
 		align-items: flex-end;
 	}
+	/* narrowed from 62.4px so the rows fit ROW_W without truncating names */
 	.dash {
-		width: 62.4px;
+		width: 22px;
 	}
 	.val {
 		font-weight: 500;
