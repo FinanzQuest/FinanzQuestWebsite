@@ -1,6 +1,6 @@
 # FinanzQuest Website
 
-Static German landing page for FinanzQuest (web app for economics classes:
+Static landing page for FinanzQuest (German at `/`, English at `/en/`) (web app for economics classes:
 learning path + play-money portfolio simulation). Separate project from the
 app, which is React/Next.js at https://finanzquest.app.
 
@@ -11,7 +11,9 @@ app, which is React/Next.js at https://finanzquest.app.
   adding any dependency, e.g. `@fontsource/*` for self-hosted fonts)
 
 ## Layout
-- `src/routes/` — `+page.svelte`, `+layout.svelte`, `layout.css` (tokens)
+- `src/routes/` — `+page.svelte` (de), `en/+page.svelte` (en), `+layout.svelte`,
+  `layout.css` (tokens); both pages render `src/lib/components/Home.svelte`
+- `src/lib/i18n.ts` — all page copy (de + en), read in components via `getCopy()`
 - `src/lib/components/` — page sections, `LayerStage.svelte`, `Logo.svelte`
 - `src/lib/components/showcases/` — Depot / Lernpfad / Wertpapier showcases
 - `static/` — favicon, robots.txt, images
@@ -40,13 +42,15 @@ app, which is React/Next.js at https://finanzquest.app.
   - Port markup + styling only. No React, logic, fetching, auth, routing.
 
 ## Cross-cutting rules
-- Page copy is German and copied 1:1 from the brief. Code, comments and
-  file names are English.
+- All page copy lives in `src/lib/i18n.ts`. German is the original; it was
+  deliberately reworked from the brief (no "du", tighter wording), so the
+  brief is no longer the copy source. English is a translation of it.
+  Change both languages together. Code, comments and file names are English.
 - Never invent numbers, stats, testimonials or features. Use `[TODO: …]`
   and keep a running list of TODOs for the final summary.
 - Showcases are illustrations: static mock data, no real `<button>`/`<input>`,
-  nothing focusable, `aria-hidden` layers, `role="img"` + German `aria-label`
-  on the stage.
+  nothing focusable, `aria-hidden` layers, `role="img"` + `aria-label`
+  on the stage (from `i18n.ts`). Showcase content stays German in both languages.
 - No tracking, analytics, cookies or external requests (fonts self-hosted).
 - Don't read lockfiles (`bun.lock`), `.svelte-kit/`, `node_modules/`.
 - Rules for 3D and styling load from `.claude/rules/` when you touch

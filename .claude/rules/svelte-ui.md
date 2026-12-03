@@ -18,6 +18,6 @@ paths:
 - Fonts: Newsreader (headings, 500), Inter (body and small labels), Space
   Grotesk (display numbers, 700); JetBrains Mono only inside showcases where
   the app uses it. All self-hosted. Never link Google Fonts.
-- Semantic HTML, one `<h1>`, visible focus on real links/buttons, German
-  `lang="de"`. External CTAs go to `https://finanzquest.app`.
+- Semantic HTML, one `<h1>`, visible focus on real links/buttons, `lang`
+  per locale (`hooks.server.ts`). External CTAs go to `https://finanzquest.app`.
 - Respect `prefers-reduced-motion`.

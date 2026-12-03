@@ -1,9 +1,11 @@
 <script lang="ts">
 	import LayerStage from '../LayerStage.svelte';
 	import Layer from '../Layer.svelte';
+	import { getCopy } from '$lib/i18n';
+	const c = getCopy();
 </script>
 
-<LayerStage label="Lernpfad der FinanzQuest-App" height={520}>
+<LayerStage label={c.showcases.path} height={520}>
 <Layer z={20} style="left:38px;top:8px;width:544px" class="head">
 	<div>
 		<div class="h1">Lernpfad</div>
