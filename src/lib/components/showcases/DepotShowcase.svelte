@@ -3,6 +3,8 @@
 	import Layer from '../Layer.svelte';
 	import Logo from '../Logo.svelte';
 	import { onMount } from 'svelte';
+	import { getCopy } from '$lib/i18n';
+	const c = getCopy();
 
 	// Sidebar mock data (from the design brief).
 	const nav = [
@@ -142,7 +144,7 @@
 	</svg>
 {/snippet}
 
-<LayerStage label="Depot-Ansicht der FinanzQuest-App" height={560} ambient>
+<LayerStage label={c.showcases.depot} height={560} ambient>
 	<Layer z={10} style="left:10px;top:10px;width:128px;height:420px">
 		<div class="box sidebar">
 			<div class="brand"><Logo size={22} /><span class="wordmark">finanzquest</span></div>

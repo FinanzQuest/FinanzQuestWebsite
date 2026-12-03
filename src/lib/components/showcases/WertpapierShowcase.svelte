@@ -1,6 +1,8 @@
 <script lang="ts">
 	import LayerStage from '../LayerStage.svelte';
 	import Layer from '../Layer.svelte';
+	import { getCopy } from '$lib/i18n';
+	const c = getCopy();
 
 	const uid = $props.id();
 
@@ -38,7 +40,7 @@
 	}
 </script>
 
-<LayerStage label="Wertpapiersuche der FinanzQuest-App" height={520} mirror>
+<LayerStage label={c.showcases.search} height={520} mirror>
 	<Layer z={20} style="left:20px;top:16px;width:580px">
 		<div class="head">
 			<span class="title">Wertpapiersuche</span>

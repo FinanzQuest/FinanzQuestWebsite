@@ -1,11 +1,13 @@
 <script lang="ts">
+	import { getCopy } from '$lib/i18n';
+	const c = getCopy();
 	const jufoUrl =
 		'https://www.jugend-forscht.de/index.php?id=262&tx_smsjufoprojects_smsjufprojectdb%5Bproject%5D=7780&tx_smsjufoprojects_smsjufprojectdb%5Baction%5D=show&tx_smsjufoprojects_smsjufprojectdb%5Bcontroller%5D=Project&cHash=452e22169d89b5f66b70b48fa36451e2';
 	const pills: { label: string; href?: string }[] = [
-		{ label: 'Open Source' },
-		{ label: 'Eigener Server, keine Datenweitergabe' },
-		{ label: 'Ohne Gewinnabsicht' },
-		{ label: 'Jugend forscht Bundeswettbewerb 2026', href: jufoUrl }
+		{ label: c.trust.openSource },
+		{ label: c.trust.ownServer },
+		{ label: c.trust.nonProfit },
+		{ label: c.trust.jufo, href: jufoUrl }
 	];
 </script>
 
